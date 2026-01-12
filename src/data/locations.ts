@@ -2,10 +2,8 @@ import type { Location } from '../types/campaign';
 
 export const MAP_DIMENSIONS = { width: 1600, height: 1200 };
 
-// Place your map image at public/campaign-map.jpg
-// If you keep your map outside /public, you can still reference it during dev.
-// Spaces in file names must be URL-encoded (%20).
-export const CAMPAIGN_MAP_URL = '/Materials/Images/Campaign%20map.jpeg';
+// Campaign map image (stored in public/images/)
+export const CAMPAIGN_MAP_URL = '/images/campaign-map.jpeg';
 
 export const fallbackLocations: Location[] = [
   {
