@@ -1,3 +1,6 @@
+# Source materials (keep local, not in repo)
+Materials/
+
 # Dependencies
 node_modules/
 
