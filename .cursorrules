@@ -1,0 +1,91 @@
+# D&D Campaign Website - Cursor Rules
+
+## Project Overview
+Interactive campaign companion website for a D&D campaign set in the world of Halindor. Features an interactive map, timeline of events, location pages with lore, and character information.
+
+## Tech Stack
+- **Framework**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **Routing**: React Router v6
+- **Styling**: Custom gothic CSS (no UI framework)
+- **Deployment**: Vercel (auto-deploys from GitHub)
+
+## Key Data Files (Edit These to Update Content)
+
+| File | Purpose | Format |
+|------|---------|--------|
+| `public/locations.json` | Map locations, coordinates, summaries, lore | JSON |
+| `src/data/events.ts` | Timeline events (sessions, combat, story beats) | TypeScript |
+| `public/markers/tokens.json` | Map marker icon configurations | JSON |
+| `src/data/players.ts` | Player character information | TypeScript |
+| `src/data/npcs.ts` | NPC information | TypeScript |
+
+## Asset Locations
+
+| Asset Type | Directory |
+|------------|-----------|
+| Location/town images | `public/images/towns/` |
+| Event images | `public/events/` |
+| Character portraits | `public/images/characters/` |
+| Structure images | `public/images/structures/` |
+| Map markers/icons | `public/markers/` |
+| Campaign map | `public/images/campaign-map.jpeg` |
+
+## Coding Conventions
+
+### TypeScript
+- All components are functional with explicit return types
+- Use `type` over `interface` for consistency
+- Types defined in `src/types/campaign.ts`
+
+### Styling
+- All styles in `src/styles/gothic.css`
+- Use existing CSS variables:
+  - Colors: `--blood`, `--blood-bright`, `--gold`, `--gold-pale`, `--gold-muted`
+  - Backgrounds: `--stone-dark`, `--stone-mid`, `--stone-light`
+  - Text: `--text-primary`, `--text-muted`
+  - Effects: `--glow-gold`, `--glow-blood`
+- Gothic/medieval fantasy aesthetic - maintain this theme
+- Fonts: Cinzel Decorative (headings), Crimson Text (body), IM Fell English (lore)
+
+### Components
+- Reusable components in `src/components/`
+- Page components in `src/pages/`
+- Sub-pages in nested folders (e.g., `src/pages/locations/LocationPage.tsx`)
+
+### Data Hooks
+- `useLocations()` - fetches from `public/locations.json`
+- `useEvents()` - imports from `src/data/events.ts`
+- `useTokens()` - fetches from `public/markers/tokens.json`
+
+## Do's
+- ✅ Use existing CSS variables and classes
+- ✅ Add images to appropriate `public/` subdirectories
+- ✅ Update types when adding new data fields
+- ✅ Keep the gothic fantasy aesthetic
+- ✅ Test changes locally with `npm run dev`
+
+## Don'ts
+- ❌ Don't add npm dependencies without asking
+- ❌ Don't change the overall theme/aesthetic
+- ❌ Don't modify types without updating corresponding hooks
+- ❌ Don't put content in `Materials/` (that's local-only, git-ignored)
+- ❌ Don't use inline styles when a CSS class would work
+
+## Common Tasks
+
+### Add a New Location
+1. Add entry to `public/locations.json` with id, slug, name, x, y, summary
+2. Optionally add `lore` field for detailed history
+3. Add image to `public/images/towns/` and reference in `imageUrl`
+4. Set marker config (use existing token or custom)
+
+### Add a New Event
+1. Add entry to `src/data/events.ts`
+2. Include: id, title, date, session number, type, locationId, summary
+3. Optionally add image to `public/events/` and reference in `imageUrl`
+
+### Add a New Map Marker Type
+1. Add SVG to `public/markers/`
+2. Add token config to `public/markers/tokens.json`
+3. Reference token name in location's marker config
