@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bhaals-rest",
+    "slug": "bhaals-rest",
+    "name": "Bhaals Rest",
+    "x": 880,
+    "y": 375,
+    "summary": "Nestled at the foot of the eastern mountains, Bhaal’s Reach stands as a historic monument to the victory over the god Bhaal’s champion; however, the town now serves as the forward operating base for the Drog invasion force under the command of Lord Faro.",
+    "lore": " Overcast skies smother the town of Bhaal’s Reach as biting winds howl down from the eastern mountains, carrying the scent of woodsmoke, wet fur, and fear. It has been two months since the Drog poured from the north, and now their heavy, iron-shod boots echo on cobblestones where merchants once haggled. Locals scurry with heads down, hugging the walls to avoid the patrols of towering barbarians who look unusually disciplined and watchful. Occasionally, you spot the Gresha shamans marking stone walls with symbols painted in blood. Looming over the town center is the old Monastery, once the seat of Baron Darksbane but now the silent fortress of Lord Faro, the mysterious new ruler whom no citizen has yet met. A heaviness hangs here, a lingering spiritual scar from the violence of a century ago. Seeking refuge from the prying eyes of the Drog, you find yourself standing before the weathered sign of The Pithy Pike, seeking the only warmth left in this frozen, occupied town.",
+    "imageUrl": "/images/towns/bhalls-rest.jpg",
+    "marker": {
+      "token": "map_marker"
+    }
+  },
+  {
+    "id": "enchanted-glade",
+    "slug": "enchanted-glade",
+    "name": "Enchanted Glade",
+    "x": 840,
+    "y": 380,
+    "summary": "A fey-touched forest clearing with strange lights at night.",
+    "marker": {
+      "token": "combat_marker"
+    }
+  },
+  {
+    "id": "bayshire",
+    "slug": "bayshire",
+    "name": "Bayshire",
+    "x": 805,
+    "y": 375,
+    "summary": "A salt-stained port town now hushed under Drog occupation, rumored to be the next staging ground for the next campaign.",
+    "marker": {
+      "token": "map_marker"
+    }
+  }
+]

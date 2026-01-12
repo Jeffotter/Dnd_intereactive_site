@@ -1,0 +1,60 @@
+[
+  {
+    "id": "session-1-arrival",
+    "title": "The Heroes Converge",
+    "date": "1st of Deepwinter, 1492 DR",
+    "session": 1,
+    "type": "story",
+    "locationId": "bhaals-rest",
+    "characters": ["all"],
+    "summary": "Fate draws five strangers to the harbor town of Bhaals Rest, each carrying secrets of their own."
+  },
+  {
+    "id": "session-1-tavern",
+    "title": "A Meeting at the Wee Wanderer",
+    "date": "1st of Deepwinter, 1492 DR",
+    "session": 1,
+    "type": "social",
+    "locationId": "bhaals-rest",
+    "characters": ["all"],
+    "summary": "The party meets for the first time in a dimly lit tavern, bonds beginning to form over ale and shared suspicion."
+  },
+  {
+    "id": "session-2-quest",
+    "title": "The Call to Adventure",
+    "date": "2nd of Deepwinter, 1492 DR",
+    "session": 2,
+    "type": "quest",
+    "locationId": "bhaals-rest",
+    "characters": ["all"],
+    "summary": "A mysterious patron offers gold for a dangerous task—investigate the strange occurrences in the Enchanted Glade."
+  },
+  {
+    "id": "session-3-travel",
+    "title": "Into the Wilds",
+    "date": "3rd of Deepwinter, 1492 DR",
+    "session": 3,
+    "type": "travel",
+    "characters": ["all"],
+    "summary": "The party sets out from Bhaals Rest, the road winding through ancient forests and crumbling ruins."
+  },
+  {
+    "id": "session-3-ambush",
+    "title": "Ambush on the Road",
+    "date": "3rd of Deepwinter, 1492 DR",
+    "session": 3,
+    "type": "combat",
+    "characters": ["all"],
+    "summary": "Goblin raiders spring from the undergrowth! Steel clashes and spells fly as the heroes prove their mettle."
+  },
+  {
+    "id": "session-4-glade",
+    "title": "The Enchanted Glade",
+    "date": "4th of Deepwinter, 1492 DR",
+    "session": 4,
+    "type": "discovery",
+    "locationId": "enchanted-glade",
+    "characters": ["all"],
+    "summary": "Strange lights dance between the trees. The veil between worlds seems thin here..."
+  }
+]

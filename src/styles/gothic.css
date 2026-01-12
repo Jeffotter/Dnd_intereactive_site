@@ -1,0 +1,1276 @@
+/* ==========================================================================
+   GOTHIC VAMPIRE THEME
+   Fantasy gothic with stone textures, overcast mood, blood-red accents
+   ========================================================================== */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  /* Stone / Atmosphere */
+  --stone-darkest: #0d0d10;
+  --stone-dark: #1a1a1f;
+  --stone-mid: #2a2a32;
+  --stone-light: #3d3d48;
+  --stone-pale: #52525e;
+
+  /* Blood / Accent */
+  --blood: #8b0000;
+  --blood-glow: #a31515;
+  --blood-bright: #c41e1e;
+  --blood-dark: #5a0000;
+
+  /* Gold / Secondary */
+  --gold: #c9a227;
+  --gold-muted: #8b7355;
+  --gold-pale: #d4c4a8;
+
+  /* Text */
+  --text-primary: #e8e4dc;
+  --text-muted: #a8a4a0;
+  --text-dim: #6b6b70;
+
+  /* Effects */
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --glow-blood: 0 0 20px rgba(139, 0, 0, 0.4);
+  --glow-gold: 0 0 12px rgba(201, 162, 39, 0.3);
+
+  /* Fog overlay */
+  --fog-color: rgba(180, 180, 190, 0.03);
+}
+
+/* ---------- Base Styles ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--stone-darkest);
+  color: var(--text-primary);
+  font-family: "Crimson Text", "IM Fell English", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* Stone texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    /* Subtle noise texture */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E"),
+    /* Radial vignette */
+    radial-gradient(ellipse at center, transparent 0%, var(--stone-darkest) 90%),
+    /* Base gradient like overcast sky meeting stone */
+    linear-gradient(
+      180deg,
+      #1c1c24 0%,
+      #151518 40%,
+      #0f0f12 100%
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Fog drift animation */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 80%, var(--fog-color) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, var(--fog-color) 0%, transparent 50%);
+  animation: fog-drift 30s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fog-drift {
+  0% { opacity: 0.6; transform: translateX(-2%) translateY(0); }
+  100% { opacity: 1; transform: translateX(2%) translateY(-1%); }
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Cinzel", "Cinzel Decorative", serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  margin: 0 0 0.5em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  font-size: 2.4rem;
+  background: linear-gradient(180deg, var(--gold-pale) 0%, var(--gold) 50%, var(--gold-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
+}
+
+h2 {
+  font-size: 1.8rem;
+  color: var(--gold-pale);
+}
+
+h3 {
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0 0 1em;
+  color: var(--text-muted);
+}
+
+a {
+  color: var(--blood-bright);
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+a:hover {
+  color: var(--gold);
+  text-shadow: var(--glow-gold);
+}
+
+/* Drop cap for flavor text */
+.drop-cap::first-letter {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 3.2rem;
+  float: left;
+  line-height: 0.8;
+  padding: 4px 10px 0 0;
+  color: var(--blood);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* ---------- Layout ---------- */
+.app-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---------- Navigation ---------- */
+.nav-header {
+  background: linear-gradient(
+    180deg,
+    var(--stone-mid) 0%,
+    var(--stone-dark) 100%
+  );
+  border-bottom: 3px solid var(--stone-light);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+/* Decorative blood drip from nav */
+.nav-header::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 10%;
+  right: 10%;
+  height: 12px;
+  background:
+    radial-gradient(ellipse 8px 10px at 5% 0%, var(--blood-dark) 40%, transparent 50%),
+    radial-gradient(ellipse 6px 8px at 25% 0%, var(--blood-dark) 40%, transparent 50%),
+    radial-gradient(ellipse 10px 14px at 50% 0%, var(--blood-dark) 40%, transparent 50%),
+    radial-gradient(ellipse 5px 7px at 75% 0%, var(--blood-dark) 40%, transparent 50%),
+    radial-gradient(ellipse 7px 9px at 95% 0%, var(--blood-dark) 40%, transparent 50%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+}
+
+.nav-brand {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.25s;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--blood-bright);
+  background: rgba(139, 0, 0, 0.15);
+  text-shadow: var(--glow-blood);
+}
+
+.nav-link.active {
+  color: var(--gold);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: linear-gradient(
+    145deg,
+    rgba(42, 42, 50, 0.9) 0%,
+    rgba(26, 26, 31, 0.95) 100%
+  );
+  border: 1px solid var(--stone-light);
+  border-radius: 8px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corner ornaments */
+.card::before,
+.card::after {
+  content: "✧";
+  position: absolute;
+  font-size: 0.8rem;
+  color: var(--gold-muted);
+  opacity: 0.5;
+}
+
+.card::before { top: 8px; left: 12px; }
+.card::after { bottom: 8px; right: 12px; }
+
+.card-hover {
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(139, 0, 0, 0.1);
+  border-color: var(--blood-dark);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--blood) 0%, var(--blood-dark) 100%);
+  color: var(--text-primary);
+  border: 1px solid var(--blood-glow);
+  box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, var(--blood-glow) 0%, var(--blood) 100%);
+  box-shadow: var(--glow-blood);
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, var(--stone-light) 0%, var(--stone-mid) 100%);
+  color: var(--text-muted);
+  border: 1px solid var(--stone-pale);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(180deg, var(--stone-pale) 0%, var(--stone-light) 100%);
+  color: var(--text-primary);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-muted) 100%);
+  color: var(--stone-darkest);
+  border: 1px solid var(--gold);
+}
+
+.btn-gold:hover {
+  box-shadow: var(--glow-gold);
+}
+
+/* ---------- Map Frame ---------- */
+.map-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--stone-dark);
+  /* Multi-layer stone frame effect */
+  border: none;
+  box-shadow:
+    /* Inner shadow for depth */
+    inset 0 0 80px rgba(0, 0, 0, 0.5),
+    /* Multiple outer shadows for stone depth */
+    0 0 0 4px var(--stone-mid),
+    0 0 0 6px var(--stone-light),
+    0 0 0 8px var(--stone-mid),
+    0 0 0 12px var(--stone-dark),
+    /* Carved groove effect */
+    0 0 0 14px rgba(201, 162, 39, 0.15),
+    0 0 0 16px var(--stone-mid),
+    /* Outer stone edge */
+    0 0 0 20px var(--stone-light),
+    0 0 0 22px var(--stone-mid),
+    /* Final shadow for depth */
+    0 8px 40px rgba(0, 0, 0, 0.6),
+    0 20px 60px rgba(0, 0, 0, 0.4);
+  margin: 24px;
+}
+
+/* Stone texture overlay on frame */
+.map-container::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+  z-index: 20;
+  /* Corner flourishes */
+  background:
+    /* Top-left corner ornament */
+    radial-gradient(ellipse 40px 40px at 12px 12px, var(--gold-muted) 0%, transparent 50%),
+    /* Top-right corner ornament */
+    radial-gradient(ellipse 40px 40px at calc(100% - 12px) 12px, var(--gold-muted) 0%, transparent 50%),
+    /* Bottom-left corner ornament */
+    radial-gradient(ellipse 40px 40px at 12px calc(100% - 12px), var(--gold-muted) 0%, transparent 50%),
+    /* Bottom-right corner ornament */
+    radial-gradient(ellipse 40px 40px at calc(100% - 12px) calc(100% - 12px), var(--gold-muted) 0%, transparent 50%);
+  opacity: 0.4;
+}
+
+/* Inner frame line with gold accent */
+.map-container::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 15;
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.3),
+    inset 0 0 40px rgba(139, 0, 0, 0.05);
+}
+
+/* Vignette over map */
+.map-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(13, 13, 16, 0.5) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------- Character Cards ---------- */
+.character-portrait {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid var(--stone-light);
+  filter: sepia(0.1) contrast(1.05);
+  transition: filter 0.3s, border-color 0.3s;
+}
+
+.character-portrait:hover {
+  filter: sepia(0) contrast(1.1);
+  border-color: var(--blood);
+}
+
+.character-name {
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  color: var(--gold-pale);
+  margin-top: 0.75rem;
+}
+
+.character-class {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ---------- Lists ---------- */
+.gothic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.gothic-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.gothic-list li::before {
+  content: "†";
+  position: absolute;
+  left: 0;
+  color: var(--blood);
+  font-size: 0.9rem;
+}
+
+/* ---------- Dividers ---------- */
+.divider {
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--stone-light) 20%,
+    var(--gold-muted) 50%,
+    var(--stone-light) 80%,
+    transparent 100%
+  );
+  margin: 2rem 0;
+}
+
+.divider-ornate {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  color: var(--gold-muted);
+}
+
+.divider-ornate::before,
+.divider-ornate::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--stone-light)
+  );
+}
+
+.divider-ornate::after {
+  background: linear-gradient(
+    90deg,
+    var(--stone-light),
+    transparent
+  );
+}
+
+/* ---------- Modal / Overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fade-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: linear-gradient(
+    145deg,
+    var(--stone-mid) 0%,
+    var(--stone-dark) 100%
+  );
+  border: 2px solid var(--stone-light);
+  border-radius: 12px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(139, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+  animation: modal-rise 0.3s ease-out;
+}
+
+@keyframes modal-rise {
+  from { transform: translateY(20px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--stone-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stone-light);
+  border-radius: 4px;
+  border: 2px solid var(--stone-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stone-pale);
+}
+
+/* ---------- Utilities ---------- */
+.text-gold { color: var(--gold); }
+.text-blood { color: var(--blood-bright); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+
+.glow-blood { text-shadow: var(--glow-blood); }
+.glow-gold { text-shadow: var(--glow-gold); }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+.gap-3 { gap: 1.5rem; }
+
+.grid { display: grid; }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 768px) {
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Location Pages ---------- */
+.location-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.back-link {
+  font-family: "IM Fell English", "Crimson Text", serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.location-card {
+  padding: 2rem;
+}
+
+.location-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.location-header h1 {
+  margin: 0;
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 2.2rem;
+}
+
+.location-header .flourish {
+  font-size: 1.8rem;
+  color: var(--gold-muted);
+  opacity: 0.7;
+  transform: scaleX(-1);
+}
+
+.location-header .flourish:last-child {
+  transform: scaleX(1);
+}
+
+/* Image frame with ornate corners */
+.location-image-frame {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 800px;
+  border: 4px solid var(--stone-light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--stone-mid),
+    0 0 0 6px var(--stone-dark),
+    0 0 0 7px rgba(201, 162, 39, 0.2),
+    0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.location-image-frame img {
+  width: 100%;
+  display: block;
+  filter: sepia(0.08) contrast(1.03);
+}
+
+.location-image-frame .image-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+
+.location-image-frame .image-corner::before,
+.location-image-frame .image-corner::after {
+  content: "";
+  position: absolute;
+  background: var(--gold-muted);
+}
+
+.location-image-frame .top-left { top: 8px; left: 8px; }
+.location-image-frame .top-right { top: 8px; right: 8px; }
+.location-image-frame .bottom-left { bottom: 8px; left: 8px; }
+.location-image-frame .bottom-right { bottom: 8px; right: 8px; }
+
+.location-image-frame .top-left::before,
+.location-image-frame .bottom-left::before {
+  width: 2px;
+  height: 20px;
+  top: 0;
+  left: 0;
+}
+
+.location-image-frame .top-left::after,
+.location-image-frame .top-right::after {
+  width: 20px;
+  height: 2px;
+  top: 0;
+  left: 0;
+}
+
+.location-image-frame .top-right::before,
+.location-image-frame .bottom-right::before {
+  width: 2px;
+  height: 20px;
+  top: 0;
+  right: 0;
+}
+
+.location-image-frame .bottom-left::after,
+.location-image-frame .bottom-right::after {
+  width: 20px;
+  height: 2px;
+  bottom: 0;
+}
+
+.location-image-frame .top-right::after { right: 0; left: auto; }
+.location-image-frame .bottom-right::after { right: 0; left: auto; }
+.location-image-frame .bottom-left::before { top: auto; bottom: 0; }
+.location-image-frame .bottom-right::before { top: auto; bottom: 0; }
+
+/* Lore section */
+.lore-section {
+  margin-top: 1rem;
+}
+
+.lore-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.lore-text {
+  font-family: "IM Fell English", "Crimson Text", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  text-align: justify;
+  hyphens: auto;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.lore-text.drop-cap::first-letter {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 4rem;
+  float: left;
+  line-height: 0.75;
+  padding: 6px 12px 0 0;
+  color: var(--blood);
+  text-shadow: 2px 3px 4px rgba(0,0,0,0.5);
+}
+
+/* Events on location page */
+.events-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.events-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.event-item {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--stone-mid);
+}
+
+.event-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.event-name {
+  font-family: "Cinzel", serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.event-date {
+  font-family: "IM Fell English", serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+.event-summary {
+  font-family: "IM Fell English", "Crimson Text", serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0.5rem 0 0 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .location-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .location-header .flourish {
+    display: none;
+  }
+  
+  .lore-text {
+    font-size: 1.05rem;
+    text-align: left;
+  }
+  
+  .event-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+/* ---------- Location Timeline (mini timeline for location pages) ---------- */
+.location-timeline {
+  max-width: 700px;
+  margin: 1rem auto 0;
+  padding-left: 0.5rem;
+}
+
+.location-event {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.location-event-connector {
+  position: absolute;
+  left: 15px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-color, var(--gold)) 0%, var(--stone-mid) 100%);
+  opacity: 0.5;
+}
+
+.location-event-node {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--stone-mid) 0%, var(--stone-dark) 100%);
+  border: 2px solid var(--accent-color, var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  box-shadow:
+    0 0 0 3px var(--stone-dark),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  font-size: 0.9rem;
+}
+
+.location-event-node:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 3px var(--stone-dark),
+    0 0 15px var(--accent-color, var(--gold)),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.location-event-content {
+  flex: 1;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  background: rgba(42, 42, 50, 0.6);
+  border: 1px solid var(--stone-mid);
+  border-left: 3px solid var(--accent-color, var(--gold));
+  border-radius: 0 8px 8px 0;
+  transition: all 0.2s ease-out;
+}
+
+.location-event-content:hover {
+  background: rgba(42, 42, 50, 0.9);
+  border-color: var(--stone-light);
+}
+
+.location-event--expanded .location-event-content {
+  background: rgba(42, 42, 50, 0.95);
+  border-color: var(--accent-color, var(--gold));
+}
+
+.location-event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.location-event-header h4 {
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.location-event-content:hover .location-event-header h4 {
+  color: var(--accent-color, var(--gold));
+}
+
+.location-event-date {
+  font-family: "IM Fell English", serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.location-event-details {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--stone-mid);
+  animation: location-event-expand 0.25s ease-out;
+}
+
+@keyframes location-event-expand {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.location-event-image {
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--stone-light);
+}
+
+.location-event-image img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(0.05) contrast(1.02);
+}
+
+.location-event-summary {
+  font-family: "IM Fell English", "Crimson Text", serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.location-event-tag {
+  font-family: "Cinzel", serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ---------- Timeline ---------- */
+.timeline-container {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 31, 0.8) 0%,
+    rgba(13, 13, 16, 0.9) 100%
+  );
+  border: 1px solid var(--stone-light);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.timeline-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--stone-light);
+  position: relative;
+}
+
+.timeline-header::after {
+  content: "⚔";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--stone-dark);
+  padding: 0 1rem;
+  color: var(--gold-muted);
+  font-size: 1.2rem;
+}
+
+.timeline-header h2 {
+  margin-bottom: 0.25rem;
+}
+
+.timeline-track {
+  position: relative;
+  padding-left: 1rem;
+}
+
+/* Session group */
+.timeline-session {
+  margin-bottom: 2rem;
+}
+
+.timeline-session:last-child {
+  margin-bottom: 0;
+}
+
+.session-marker {
+  margin-bottom: 1rem;
+  margin-left: 2.5rem;
+}
+
+.session-badge {
+  display: inline-block;
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: linear-gradient(180deg, var(--stone-mid) 0%, var(--stone-dark) 100%);
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--gold-muted);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.session-badge--misc {
+  color: var(--text-muted);
+  border-color: var(--stone-light);
+}
+
+.session-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Individual event */
+.timeline-event {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.event-connector {
+  position: absolute;
+  left: 15px;
+  top: 36px;
+  bottom: -8px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--stone-light) 0%,
+    var(--stone-mid) 100%
+  );
+}
+
+.event-node {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--stone-mid) 0%, var(--stone-dark) 100%);
+  border: 2px solid var(--accent-color, var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  box-shadow:
+    0 0 0 3px var(--stone-dark),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.event-node:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 3px var(--stone-dark),
+    0 0 20px var(--accent-color, var(--gold)),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.event-icon {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.event-content {
+  flex: 1;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  background: rgba(42, 42, 50, 0.5);
+  border: 1px solid var(--stone-mid);
+  border-left: 3px solid var(--accent-color, var(--gold));
+  border-radius: 0 8px 8px 0;
+  transition: all 0.2s ease-out;
+}
+
+.event-content:hover {
+  background: rgba(42, 42, 50, 0.8);
+  border-color: var(--stone-light);
+}
+
+.timeline-event--expanded .event-content {
+  background: rgba(42, 42, 50, 0.9);
+  border-color: var(--accent-color, var(--gold));
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.event-title {
+  font-family: "Cinzel", serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.event-content:hover .event-title {
+  color: var(--accent-color, var(--gold));
+}
+
+.event-date {
+  font-family: "Crimson Text", serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.event-details {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--stone-mid);
+  animation: event-expand 0.25s ease-out;
+}
+
+/* Event images */
+.event-image-container {
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--stone-light);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.event-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(0.05) contrast(1.02);
+  transition: filter 0.3s, transform 0.3s;
+}
+
+.event-image:hover {
+  filter: sepia(0) contrast(1.05);
+  transform: scale(1.02);
+}
+
+@keyframes event-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-summary {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.event-meta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.event-tag {
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.event-location-link {
+  font-family: "Crimson Text", serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.event-location-link:hover {
+  background: rgba(201, 162, 39, 0.15);
+  text-shadow: var(--glow-gold);
+}
+
+/* Timeline responsive */
+@media (max-width: 640px) {
+  .timeline-container {
+    padding: 1rem;
+  }
+  
+  .event-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .event-date {
+    font-size: 0.8rem;
+  }
+  
+  .session-marker {
+    margin-left: 2rem;
+  }
+}
