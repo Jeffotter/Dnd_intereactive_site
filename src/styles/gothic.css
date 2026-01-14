@@ -413,6 +413,51 @@ a:hover {
   z-index: 5;
 }
 
+/* Map Zoom Controls */
+.map-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 100;
+}
+
+.map-control-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--stone-mid);
+  border: 1px solid var(--stone-light);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.map-control-btn:hover {
+  background: var(--stone-light);
+  border-color: var(--gold-muted);
+  color: var(--gold);
+  transform: scale(1.05);
+}
+
+.map-control-btn:active {
+  transform: scale(0.95);
+  background: var(--stone-dark);
+}
+
+.map-control-btn--reset {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
 /* ---------- Character Cards ---------- */
 .character-portrait {
   width: 100%;

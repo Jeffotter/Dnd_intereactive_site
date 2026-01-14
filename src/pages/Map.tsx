@@ -5,19 +5,32 @@ import { useTokens } from '../hooks/useTokens';
 import { useNavigate } from 'react-router-dom';
 import Timeline from '../components/Timeline';
 
+const MIN_SCALE = 0.4;
+const MAX_SCALE = 3;
+const CONTAINER_HEIGHT = 600;
+
 export default function MapPage(): React.ReactElement {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
-  const [scale, setScale] = React.useState(1);
+  const [scale, setScale] = React.useState(0.6);
   const [pos, setPos] = React.useState({ x: 0, y: 0 });
-  const drag = React.useRef<{ x: number; y: number; active: boolean; startX: number; startY: number }>({
-    x: 0, y: 0, active: false, startX: 0, startY: 0
-  });
+  const [isDragging, setIsDragging] = React.useState(false);
+  const dragStart = React.useRef({ x: 0, y: 0, posX: 0, posY: 0 });
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
   const navigate = useNavigate();
   const locState = useLocations();
   const tokenState = useTokens();
   const tokens = tokenState.tokens;
+
+  // Center map on initial load
+  React.useEffect(() => {
+    if (containerRef.current) {
+      const containerWidth = containerRef.current.clientWidth;
+      const scaledMapWidth = MAP_DIMENSIONS.width * scale;
+      const initialX = (containerWidth - scaledMapWidth) / 2;
+      setPos({ x: Math.min(0, initialX), y: 0 });
+    }
+  }, []);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -29,32 +42,87 @@ export default function MapPage(): React.ReactElement {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Clamp position to keep map in view
+  const clampPosition = (x: number, y: number, currentScale: number) => {
+    if (!containerRef.current) return { x, y };
+    
+    const containerWidth = containerRef.current.clientWidth;
+    const scaledWidth = MAP_DIMENSIONS.width * currentScale;
+    const scaledHeight = MAP_DIMENSIONS.height * currentScale;
+    
+    // Allow some overflow but keep at least 100px visible
+    const minX = Math.min(0, containerWidth - scaledWidth);
+    const maxX = 0;
+    const minY = Math.min(0, CONTAINER_HEIGHT - scaledHeight);
+    const maxY = 0;
+    
+    return {
+      x: Math.max(minX, Math.min(maxX, x)),
+      y: Math.max(minY, Math.min(maxY, y))
+    };
+  };
+
+  // Zoom toward cursor position
   const onWheel = (e: React.WheelEvent) => {
     e.preventDefault();
-    const delta = -e.deltaY;
-    const next = Math.min(3, Math.max(0.5, scale + delta * 0.0015));
-    setScale(next);
+    e.stopPropagation();
+    
+    if (!containerRef.current) return;
+    
+    const rect = containerRef.current.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    
+    // Calculate zoom factor (smoother for trackpads)
+    const zoomIntensity = 0.002;
+    const delta = -e.deltaY * zoomIntensity;
+    const newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * (1 + delta)));
+    
+    if (newScale === scale) return;
+    
+    // Calculate new position to zoom toward cursor
+    const scaleRatio = newScale / scale;
+    const newX = mouseX - (mouseX - pos.x) * scaleRatio;
+    const newY = mouseY - (mouseY - pos.y) * scaleRatio;
+    
+    const clamped = clampPosition(newX, newY, newScale);
+    setScale(newScale);
+    setPos(clamped);
   };
 
   const onMouseDown = (e: React.MouseEvent) => {
-    drag.current.active = true;
-    drag.current.startX = e.clientX - pos.x;
-    drag.current.startY = e.clientY - pos.y;
+    if (e.button !== 0) return; // Only left click
+    setIsDragging(true);
+    dragStart.current = {
+      x: e.clientX,
+      y: e.clientY,
+      posX: pos.x,
+      posY: pos.y
+    };
   };
+  
   const onMouseMove = (e: React.MouseEvent) => {
-    if (!drag.current.active) return;
-    setPos({ x: e.clientX - drag.current.startX, y: e.clientY - drag.current.startY });
+    if (!isDragging) return;
+    const dx = e.clientX - dragStart.current.x;
+    const dy = e.clientY - dragStart.current.y;
+    const newPos = clampPosition(
+      dragStart.current.posX + dx,
+      dragStart.current.posY + dy,
+      scale
+    );
+    setPos(newPos);
   };
-  const onMouseUp = () => { drag.current.active = false; };
-  const onMouseLeave = () => { drag.current.active = false; };
+  
+  const onMouseUp = () => setIsDragging(false);
+  const onMouseLeave = () => setIsDragging(false);
 
   return (
     <section>
       <h1>The Waning Light</h1>
       <p className="text-muted mb-2">
-        Drag to pan the ancient lands. Scroll to peer closer. Click a marker to unveil its secrets.
+        Drag to pan the ancient lands. Scroll to zoom. Click a marker to unveil its secrets.
       </p>
-
+      
       <div
         ref={containerRef}
         className="map-container"
@@ -63,10 +131,63 @@ export default function MapPage(): React.ReactElement {
         onMouseMove={onMouseMove}
         onMouseUp={onMouseUp}
         onMouseLeave={onMouseLeave}
-        style={{ width: '100%', height: 600, position: 'relative', cursor: 'grab' }}
+        style={{ 
+          width: '100%', 
+          height: CONTAINER_HEIGHT, 
+          position: 'relative', 
+          cursor: isDragging ? 'grabbing' : 'grab',
+          touchAction: 'none'
+        }}
       >
         {/* Vignette overlay */}
         <div className="map-vignette" />
+        
+        {/* Zoom Controls */}
+        <div className="map-controls">
+          <button 
+            className="map-control-btn" 
+            onClick={(e) => {
+              e.stopPropagation();
+              const newScale = Math.min(MAX_SCALE, scale * 1.3);
+              const clamped = clampPosition(pos.x, pos.y, newScale);
+              setScale(newScale);
+              setPos(clamped);
+            }}
+            title="Zoom In"
+          >
+            +
+          </button>
+          <button 
+            className="map-control-btn" 
+            onClick={(e) => {
+              e.stopPropagation();
+              const newScale = Math.max(MIN_SCALE, scale / 1.3);
+              const clamped = clampPosition(pos.x, pos.y, newScale);
+              setScale(newScale);
+              setPos(clamped);
+            }}
+            title="Zoom Out"
+          >
+            −
+          </button>
+          <button 
+            className="map-control-btn map-control-btn--reset" 
+            onClick={(e) => {
+              e.stopPropagation();
+              if (containerRef.current) {
+                const containerWidth = containerRef.current.clientWidth;
+                const resetScale = 0.6;
+                const scaledMapWidth = MAP_DIMENSIONS.width * resetScale;
+                const initialX = (containerWidth - scaledMapWidth) / 2;
+                setScale(resetScale);
+                setPos({ x: Math.min(0, initialX), y: 0 });
+              }
+            }}
+            title="Reset View"
+          >
+            ⟲
+          </button>
+        </div>
 
         <div
           style={{
@@ -78,7 +199,9 @@ export default function MapPage(): React.ReactElement {
             transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})`,
             transformOrigin: 'top left',
             position: 'relative',
-            filter: 'sepia(0.08) contrast(1.05)'
+            filter: 'sepia(0.08) contrast(1.05)',
+            willChange: 'transform',
+            transition: isDragging ? 'none' : 'transform 0.08s ease-out'
           }}
         >
           {locState.locations.map(loc => {
