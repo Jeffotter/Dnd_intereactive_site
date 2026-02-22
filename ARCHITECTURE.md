@@ -297,6 +297,6 @@ npm run preview
 
 ## Deployment
 
-Hosted on Vercel with auto-deploy from GitHub.
+Hosted on GitHub Pages with auto-deploy via GitHub Actions.
 - Repository: https://github.com/Jeffotter/Dnd_intereactive_site
-- Push to `main` branch triggers automatic deployment
+- Push to `main` branch triggers automatic build and deployment

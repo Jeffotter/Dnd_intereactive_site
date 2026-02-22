@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createHashRouter, RouterProvider } from 'react-router-dom';
 import App from './App';
 import MapPage from './pages/Map';
 import PlayersIndex from './pages/players/PlayersIndex';
@@ -8,7 +8,7 @@ import NpcsIndex from './pages/npcs/NpcsIndex';
 import NpcPage from './pages/npcs/NpcPage';
 import LocationPage from './pages/locations/LocationPage';
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: '/',
     element: <App />,

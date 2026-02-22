@@ -10,7 +10,7 @@ export const events: CampaignEvent[] = [
     locationId: 'bhaals-rest',
     characters: ['all'],
     summary: 'The party attended the summons of Lord Faro at the Hallowed Hall. Amidst a tense feast with Drog chieftains, the food and wine were spiked. Despite the adventurers\' resilience, the potent magical toxin took hold, and darkness took them.',
-    imageUrl: '/events/Thefeast.png'
+    imageUrl: `${import.meta.env.BASE_URL}events/Thefeast.png`
   },
   {
     id: 'dungeon-awakening',
@@ -31,7 +31,7 @@ export const events: CampaignEvent[] = [
     locationId: 'bhaals-rest',
     characters: ['all'],
     summary: 'Deep in the lowest isolation cells, the party discovered Baron Tristan Darksbane. The former lord was emaciated, weak, and barely lucid. They freed him, resolving to carry him to safety.',
-    imageUrl: '/events/rescue.png'
+    imageUrl: `${import.meta.env.BASE_URL}events/rescue.png`
   },
   {
     id: 'jailbreak-combat',

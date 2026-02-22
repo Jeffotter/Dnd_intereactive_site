@@ -25,7 +25,7 @@ export function useTokens(): { tokens: Record<string, MarkerToken>; loading: boo
     const controller = new AbortController();
     const run = async () => {
       try {
-        const res = await fetch('/markers/tokens.json', { signal: controller.signal, cache: 'no-store' });
+        const res = await fetch(`${import.meta.env.BASE_URL}markers/tokens.json`, { signal: controller.signal, cache: 'no-store' });
         if (!res.ok) throw new Error(`Failed to load tokens.json (${res.status})`);
         const data = (await res.json()) as unknown;
         if (!Array.isArray(data)) throw new Error('tokens.json must be an array');
@@ -35,7 +35,9 @@ export function useTokens(): { tokens: Record<string, MarkerToken>; loading: boo
           dict[item.name] = {
             name: item.name,
             type: item.type,
-            iconUrl: item.iconUrl,
+            iconUrl: typeof item.iconUrl === 'string' && item.iconUrl.startsWith('/')
+              ? `${import.meta.env.BASE_URL}${item.iconUrl.slice(1)}`
+              : item.iconUrl,
             size: typeof item.size === 'number' ? item.size : undefined,
             color: typeof item.color === 'string' ? item.color : undefined,
             anchorX: typeof item.anchorX === 'number' ? item.anchorX : undefined,

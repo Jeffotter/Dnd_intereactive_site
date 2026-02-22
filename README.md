@@ -103,5 +103,5 @@ Notes:
 npm run build
 ```
 
-Deploy the `dist/` folder to any static host (Netlify, Vercel, GitHub Pages, etc.).
+Deployed automatically to GitHub Pages via GitHub Actions on push to `main`.
 

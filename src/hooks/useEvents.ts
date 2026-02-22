@@ -20,7 +20,7 @@ export function useEvents(): { events: TimelineEvent[]; loading: boolean; error?
     const controller = new AbortController();
     const run = async () => {
       try {
-        const res = await fetch('/events.json', { signal: controller.signal, cache: 'no-store' });
+        const res = await fetch(`${import.meta.env.BASE_URL}events.json`, { signal: controller.signal, cache: 'no-store' });
         if (!res.ok) throw new Error(`Failed to load events.json (${res.status})`);
         const data = (await res.json()) as unknown;
         if (!Array.isArray(data)) throw new Error('events.json must be an array');

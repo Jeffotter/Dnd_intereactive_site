@@ -3,7 +3,7 @@ import type { Location } from '../types/campaign';
 export const MAP_DIMENSIONS = { width: 1600, height: 1200 };
 
 // Campaign map image (stored in public/images/)
-export const CAMPAIGN_MAP_URL = '/images/campaign-map.jpeg';
+export const CAMPAIGN_MAP_URL = `${import.meta.env.BASE_URL}images/campaign-map.jpeg`;
 
 export const fallbackLocations: Location[] = [
   {
