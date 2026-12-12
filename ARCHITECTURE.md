@@ -297,6 +297,6 @@ npm run preview
 
 ## Deployment
 
-Hosted on GitHub Pages with auto-deploy via GitHub Actions.
+Hosted on Cloudflare Workers static assets (the current version of Cloudflare Pages) at https://harlindorcampaign.party. Worker `harlindor-campaign`; config and custom domains in `wrangler.toml`.
 - Repository: https://github.com/Jeffotter/Dnd_intereactive_site
-- Push to `main` branch triggers automatic build and deployment
+- Deploy with `npm run deploy` (builds, then `wrangler deploy`); pushing to GitHub does not deploy

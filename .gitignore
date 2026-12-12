@@ -32,3 +32,6 @@ npm-debug.log*
 
 # Vercel (legacy)
 .vercel/
+
+# Cloudflare Wrangler
+.wrangler/

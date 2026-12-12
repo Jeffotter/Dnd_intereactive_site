@@ -8,7 +8,7 @@ Interactive campaign companion website for a D&D campaign set in the world of Ha
 - **Build Tool**: Vite
 - **Routing**: React Router v6
 - **Styling**: Custom gothic CSS (no UI framework)
-- **Deployment**: GitHub Pages (auto-deploys from GitHub via Actions)
+- **Deployment**: Cloudflare Workers static assets at harlindorcampaign.party (`npm run deploy`, config in `wrangler.toml`)
 
 ## Key Data Files (Edit These to Update Content)
 

@@ -99,9 +99,12 @@ Notes:
 
 ### Deployment
 
+Hosted on Cloudflare (Workers static assets, the current version of Cloudflare Pages) at https://harlindorcampaign.party. Config, including the custom domain, is in `wrangler.toml`.
+
 ```bash
-npm run build
+npx wrangler login   # first time only
+npm run deploy       # builds and uploads dist/ to Cloudflare
 ```
 
-Deployed automatically to GitHub Pages via GitHub Actions on push to `main`.
+Pushing to GitHub does not deploy; run `npm run deploy` to publish changes.
 

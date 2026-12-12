@@ -1,0 +1,13 @@
+# Cloudflare config — deploy with `npm run deploy`.
+# Static site on Cloudflare Workers static assets (the current version of Cloudflare Pages).
+name = "harlindor-campaign"
+compatibility_date = "2026-12-01"
+
+# Wrangler creates these custom domains (and their DNS records) on deploy.
+routes = [
+  { pattern = "harlindorcampaign.party", custom_domain = true },
+  { pattern = "www.harlindorcampaign.party", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"
